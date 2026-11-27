@@ -7,9 +7,10 @@ export interface HeroProps {
   hasMp4: boolean;
   hasWebm: boolean;
   hasPoster: boolean;
+  mp4Url?: string;
 }
 
-export function Hero({ content, hasMp4, hasWebm, hasPoster }: HeroProps) {
+export function Hero({ content, hasMp4, hasWebm, hasPoster, mp4Url }: HeroProps) {
   return (
     <section
       aria-labelledby="home-hero-title"
@@ -19,7 +20,7 @@ export function Hero({ content, hasMp4, hasWebm, hasPoster }: HeroProps) {
       {hasPoster && (
         <link rel="preload" as="image" href="/video/hero-poster.jpg" />
       )}
-      <HeroVideo hasMp4={hasMp4} hasWebm={hasWebm} hasPoster={hasPoster} />
+      <HeroVideo hasMp4={hasMp4} hasWebm={hasWebm} hasPoster={hasPoster} mp4Url={mp4Url} />
       <HeroContent content={content} />
     </section>
   );

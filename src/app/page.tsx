@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const { hasMp4, hasWebm, hasPoster } = getHeroVideoAssets();
+  const { hasMp4, hasWebm, hasPoster, mp4Url } = getHeroVideoAssets();
   const featuredTours = getFeaturedTours();
   const regions = getRegions();
   const spotlightDestination = getDestinationBySlug(
@@ -66,7 +66,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero content={homeContent.hero} hasMp4={hasMp4} hasWebm={hasWebm} hasPoster={hasPoster} />
+      <Hero content={homeContent.hero} hasMp4={hasMp4} hasWebm={hasWebm} hasPoster={hasPoster} mp4Url={mp4Url} />
       <Philosophy content={homeContent.philosophy} />
       <SignatureJourneys
         content={homeContent.signatureJourneys}

@@ -6,6 +6,7 @@ export interface HeroVideoProps {
   hasMp4: boolean;
   hasWebm: boolean;
   hasPoster: boolean;
+  mp4Url?: string;
 }
 
 interface NetworkInformationLike {
@@ -27,7 +28,7 @@ function isConstrainedConnection(): boolean {
   return conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g';
 }
 
-export function HeroVideo({ hasMp4, hasWebm, hasPoster }: HeroVideoProps) {
+export function HeroVideo({ hasMp4, hasWebm, hasPoster, mp4Url }: HeroVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -105,7 +106,7 @@ export function HeroVideo({ hasMp4, hasWebm, hasPoster }: HeroVideoProps) {
           {hasWebm && <source src="/video/hero.webm" type="video/webm" />}
           {hasMp4 && (
             <source
-              src="/video/hero.mp4"
+              src={mp4Url ?? '/video/hero.mp4'}
               type="video/mp4"
               onError={() => setVideoFailed(true)}
             />
