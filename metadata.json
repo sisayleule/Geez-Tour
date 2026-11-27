@@ -1,0 +1,6 @@
+{
+  "name": "Geez Tour",
+  "description": "Private journeys through the land of origins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

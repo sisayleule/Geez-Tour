@@ -1,0 +1,40 @@
+{
+  "name": "geez-tour",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "check:content": "tsx scripts/check-content.ts",
+    "check:inquiry": "tsx scripts/check-inquiry.ts",
+    "check:media": "tsx scripts/check-media.ts",
+    "check:seo": "tsx scripts/check-seo.ts",
+    "docs:photos": "tsx scripts/generate-photo-shot-list.ts",
+    "lint": "eslint && tsc --noEmit && npm run check:content && npm run check:inquiry && npm run check:media && npm run check:seo"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.8",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.92.0",
+    "resend": "^6.39.0",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
